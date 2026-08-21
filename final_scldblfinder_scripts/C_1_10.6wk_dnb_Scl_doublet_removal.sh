@@ -1,0 +1,12 @@
+#!/bin/bash
+#$ -cwd
+#$ -j y
+#$ -o 1_10.6wk_dnb_Scl_doublet_removal_QC.log
+#$ -l mem_free=30G
+#$ -l h_rt=3:00:00
+#$ -pe smp 1
+#$ -m ea
+#$ -M srivishal@berkeley.edu
+
+module load CBI r
+Rscript 1_10.6wk_dnb_Scl_doublet_removal.R
