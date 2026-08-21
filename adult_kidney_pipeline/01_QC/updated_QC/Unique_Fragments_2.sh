@@ -1,0 +1,12 @@
+#!/bin/bash
+#$ -cwd
+#$ -j y
+#$ -o Unique_Fragments_2.log
+#$ -l mem_free=64G
+#$ -l h_rt=6:00:00
+#$ -pe smp 1
+#$ -m ea
+#$ -M srivishal@berkeley.edu
+
+module load CBI r
+Rscript Unique_Fragments_2.R
