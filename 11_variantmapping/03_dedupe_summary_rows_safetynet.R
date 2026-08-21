@@ -1,6 +1,6 @@
 library(data.table)
 
-summary <- fread("variant_accessibility_adult_fetal_summary.tsv")
+summary <- fread("variant_accessibility_adult_fetal_summary_june_FIXED.tsv")
 
 # remove only fully identical rows
 summary_unique <- unique(summary)

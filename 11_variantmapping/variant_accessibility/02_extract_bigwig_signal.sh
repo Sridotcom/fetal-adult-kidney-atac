@@ -1,7 +1,7 @@
 #!/bin/bash
 #$ -cwd
 #$ -j y
-#$ -o variant_mapping.log
+#$ -o 02_extract_bigwig_signal.log
 #$ -l mem_free=100G
 #$ -l h_vmem=150G
 #$ -l scratch=75G
@@ -12,4 +12,4 @@
 
 module load CBI
 module load r/4.4.2
-Rscript variant_mapping.R
+Rscript 02_extract_bigwig_signal.R

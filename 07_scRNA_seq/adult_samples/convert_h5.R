@@ -3,7 +3,6 @@
 # ===============================
 # Script: convert_h5seurat_to_rds.R
 # Purpose: Convert .h5Seurat file to .rds Seurat object
-# Author: ChatGPT
 # ===============================
 
 # ---- 1. Load required libraries ----
@@ -13,14 +12,15 @@ suppressPackageStartupMessages({
   library(Seurat); library(SeuratDisk)
 })
 
-
-library(Seurat)
-library(SeuratDisk)
-
 # ---- 2. Define input and output paths ----
-input_path <- "/wynton/protected/group/loeb/srivishal/adult_kidney/07_scRNA_seq
-13234428-0cb8-49b9-bb86-861a9289a1be_WashU-Altos_KPMP-Biopsy_10X-R_01082024.h5Seurat"
-output_path <- "/wynton/protected/group/loeb/srivishal/adult_kidney/07_scRNA_seq"
+input_path <- file.path(
+  "/wynton/protected/group/loeb/srivishal/adult_kidney/07_scRNA_seq",
+  "13234428-0cb8-49b9-bb86-861a9289a1be_WashU-Altos_KPMP-Biopsy_10X-R_01082024.h5Seurat"
+)
+output_path <- file.path(
+  "/wynton/protected/group/loeb/srivishal/adult_kidney/07_scRNA_seq",
+  "biopsy_10x_rna.rds"
+)
 cat("Input file:\n", input_path, "\n")
 cat("Output file:\n", output_path, "\n")
 
@@ -29,15 +29,15 @@ cat("Loading .h5Seurat file into memory (this may take several minutes)...\n")
 
 # Check file existence
 if (!file.exists(input_path)) {
-  stop("❌ ERROR: Input .h5Seurat file not found at: ", input_path)
+  stop("ERROR: Input .h5Seurat file not found at: ", input_path)
 }
 
 # Try to load, catching memory errors
 tryCatch({
   obj <- LoadH5Seurat(input_path)
-  cat("✅ Successfully loaded .h5Seurat file.\n")
+  cat("Successfully loaded .h5Seurat file.\n")
 }, error = function(e) {
-  cat("❌ ERROR: Could not load .h5Seurat file.\n")
+  cat("ERROR: Could not load .h5Seurat file.\n")
   cat("Message:\n", e$message, "\n")
   quit(status = 1)
 })
@@ -46,9 +46,9 @@ tryCatch({
 cat("Saving object as .rds...\n")
 tryCatch({
   saveRDS(obj, file = output_path)
-  cat("✅ Successfully saved Seurat object as .rds:\n", output_path, "\n")
+  cat("Successfully saved Seurat object as .rds:\n", output_path, "\n")
 }, error = function(e) {
-  cat("❌ ERROR: Could not save .rds file.\n")
+  cat("ERROR: Could not save .rds file.\n")
   cat("Message:\n", e$message, "\n")
   quit(status = 1)
 })
@@ -56,9 +56,8 @@ tryCatch({
 # ---- 5. Verify ----
 cat("Verifying saved object...\n")
 test_obj <- readRDS(output_path)
-cat("✅ Verification complete. Object loaded successfully from .rds.\n")
+cat("Verification complete. Object loaded successfully from .rds.\n")
 
-cat("\n🎉 Conversion complete!\n")
+cat("\nConversion complete!\n")
 cat("File ready to transfer or load anywhere with:\n")
-cat('   obj <- readRDS("biopsy_10x_rna.rds")\n')
-
+cat('   obj <- readRDS("', output_path, '")\n', sep = "")

@@ -12,4 +12,4 @@
 
 module load CBI
 module load r/4.4.2
-Rscript remove_duplicate.R
+Rscript 03_dedupe_summary_rows_safetynet.R

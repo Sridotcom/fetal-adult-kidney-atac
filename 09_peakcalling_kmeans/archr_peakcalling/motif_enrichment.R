@@ -5,12 +5,12 @@
 # Same structure/logic as your original PT_fetal_vs_adult
 # motif enrichment script, with two changes:
 #   1. Runs on the NEW ArchR-style peak set / assay produced
-#      by 02_archr_style_peak_calling.R (assay: "ATAC_ArchR"),
+#      by archr_peakcalling.R (assay: "ATAC_ArchR"),
 #      instead of the original "ATAC" assay/peak set.
 #   2. Uses logFC = 1 (instead of 0.6) for both the FindMarkers
 #      pre-filter and the fetal/adult peak-splitting thresholds.
 #
-# Run 02_archr_style_peak_calling.R first — this script reads
+# Run archr_peakcalling.R first — this script reads
 # its saved output (combined_with_archr_style_peaks.rds).
 # ============================================================
 

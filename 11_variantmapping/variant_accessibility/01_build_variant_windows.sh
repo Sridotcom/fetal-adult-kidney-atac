@@ -1,7 +1,7 @@
 #!/bin/bash
 #$ -cwd
 #$ -j y
-#$ -o variant_mapping.log
+#$ -o 01_build_variant_windows.log
 #$ -l mem_free=300G
 #$ -l h_vmem=250G
 #$ -l scratch=75G
@@ -12,4 +12,4 @@
 
 module load CBI
 module load r/4.4.2
-Rscript variant_mapping.R
+Rscript 01_build_variant_windows.R
