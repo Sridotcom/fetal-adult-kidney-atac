@@ -317,7 +317,23 @@ iterative_overlap_removal <- function(gr, score_col = "score") {
   gr <- gr[order(-mcols(gr)[[score_col]])]
 
   if (have_bpcells) {
-    return(BPCells::merge_peaks_iterative(gr))
+    merged <- BPCells::merge_peaks_iterative(gr)
+
+    # BPCells::merge_peaks_iterative() does not preserve mcols -- it
+    # strips them entirely and returns bare ranges. It DOES guarantee
+    # the returned ranges are an exact subset of the input `gr`, so
+    # re-attach the original metadata (score, name, etc.) by matching
+    # coordinates back to `gr`.
+    idx <- GenomicRanges::match(merged, gr)
+    if (anyNA(idx)) {
+      stop(
+        "iterative_overlap_removal: BPCells::merge_peaks_iterative() ",
+        "returned ", sum(is.na(idx)), " ranges that do not exactly ",
+        "match the input -- cannot safely re-attach metadata."
+      )
+    }
+    mcols(merged) <- mcols(gr)[idx, , drop = FALSE]
+    return(merged)
   }
 
   # --- pure-R fallback (greedy, one-at-a-time) ---
